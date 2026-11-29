@@ -1,0 +1,96 @@
+mediamtx:
+  host: localhost
+  rtsp_port: 8554
+  transport: tcp
+
+simulator:
+  api_host: 127.0.0.1
+  api_port: 8000
+  startup_concurrency: 5
+  shutdown_timeout_seconds: 5
+  startup_grace_seconds: 1          # alive this long => "running"
+  ffmpeg_path: ffmpeg               # looked up on PATH unless absolute
+  ffprobe_path: ffprobe
+
+restart_policy:
+  enabled: true                     # code default is false; the demo config turns it on
+  max_retries: 3
+  initial_backoff_seconds: 2
+  max_backoff_seconds: 30
+  reset_after_running_seconds: 30
+
+
+
+# Benchmark fleet: CAM-006..010 reuse reels 001..005 (each reel published twice).
+# All video paths are relative to this folder.
+cameras:
+  - id: CAM-001
+    factory_id: FACTORY-001
+    workstation_id: WS-001
+    video_path: ../../videos/reels/CAM-001.mp4
+    rtsp_path: CAM-001
+    loop: true
+    enabled: true
+  - id: CAM-002
+    factory_id: FACTORY-001
+    workstation_id: WS-002
+    video_path: ../../videos/reels/CAM-002.mp4
+    rtsp_path: CAM-002
+    loop: true
+    enabled: true
+  - id: CAM-003
+    factory_id: FACTORY-001
+    workstation_id: WS-003
+    video_path: ../../videos/reels/CAM-003.mp4
+    rtsp_path: CAM-003
+    loop: true
+    enabled: true
+  - id: CAM-004
+    factory_id: FACTORY-001
+    workstation_id: WS-004
+    video_path: ../../videos/reels/CAM-004.mp4
+    rtsp_path: CAM-004
+    loop: true
+    enabled: true
+  - id: CAM-005
+    factory_id: FACTORY-001
+    workstation_id: WS-005
+    video_path: ../../videos/reels/CAM-005.mp4
+    rtsp_path: CAM-005
+    loop: true
+    enabled: true
+  - id: CAM-006
+    factory_id: FACTORY-001
+    workstation_id: WS-006
+    video_path: ../../videos/reels/CAM-001.mp4
+    rtsp_path: CAM-006
+    loop: true
+    enabled: true
+  - id: CAM-007
+    factory_id: FACTORY-001
+    workstation_id: WS-007
+    video_path: ../../videos/reels/CAM-002.mp4
+    rtsp_path: CAM-007
+    loop: true
+    enabled: true
+  - id: CAM-008
+    factory_id: FACTORY-001
+    workstation_id: WS-008
+    video_path: ../../videos/reels/CAM-003.mp4
+    rtsp_path: CAM-008
+    loop: true
+    enabled: true
+  - id: CAM-009
+    factory_id: FACTORY-001
+    workstation_id: WS-009
+    video_path: ../../videos/reels/CAM-004.mp4
+    rtsp_path: CAM-009
+    loop: true
+    enabled: true
+  - id: CAM-010
+    factory_id: FACTORY-001
+    workstation_id: WS-010
+    video_path: ../../videos/reels/CAM-005.mp4
+    rtsp_path: CAM-010
+    loop: true
+    enabled: true
