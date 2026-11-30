@@ -1,0 +1,45 @@
+# Stream monitor demo config. Every key outside "cameras" is optional;
+# the values below are the defaults (see docs/superpowers/specs/2026-11-30-stream-monitor-design.md
+# and the measurements doc next to it for why each value was chosen).
+
+monitor:
+  api_host: 127.0.0.1
+  api_port: 8001                  # simulator uses 8000
+  ffmpeg_path: ffmpeg             # looked up on PATH unless absolute
+  shutdown_timeout_seconds: 5
+
+sampling:
+  fps: 2                          # 1-2 allowed (spec: 1-2 FPS)
+  width: 32                       # frame size used for comparison
+  height: 18
+
+health:
+  freshness_timeout_seconds: 5    # STALE: connected, no new frame this long
+  disconnect_grace_seconds: 2.5   # DISCONNECTED: no connection this long
+  frozen_window_seconds: 5        # FROZEN: no changed frame this long
+  frozen_threshold: 0.05          # mean abs difference (0-255) that counts as "changed"
+  recovery_samples: 3             # consecutive changed samples to confirm HEALTHY
+
+reconnect:
+  fast_retry_seconds: 0.25        # retry interval while the link has been down less than the grace
+  backoff_seconds: [1, 2, 4, 8]   # after the grace (DISCONNECTED); last value repeats
+  jitter_fraction: 0.2            # +/-20% on backoff delays (not on fast retries)
+
+events:
+  backend_url: ""                 # empty => log events only; env FACTORYWATCH_BACKEND_URL overrides
+  buffer_size: 256
+  request_timeout_seconds: 2
+  retry_backoff_seconds: [0.5, 1, 2, 4, 5]   # last value repeats
+
+# The monitor's own camera list: it never reads the simulator's cameras.yaml.
+cameras:
+  - id: CAM-001
+    rtsp_url: rtsp://localhost:8554/CAM-001
+  - id: CAM-002
+    rtsp_url: rtsp://localhost:8554/CAM-002
+  - id: CAM-003
+    rtsp_url: rtsp://localhost:8554/CAM-003
+  - id: CAM-004
+    rtsp_url: rtsp://localhost:8554/CAM-004
+  - id: CAM-005
+    rtsp_url: rtsp://localhost:8554/CAM-005
