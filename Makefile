@@ -48,7 +48,7 @@ N ?= 5
 bench-simulator: ## Benchmark the simulator: make bench-simulator N=1|5|10 (needs make mediamtx)
 	@scripts/bench-simulator.sh simulator/configs/bench-10.yaml $(N)
 
-GO_MODULES := simulator
+GO_MODULES := simulator stream-monitor
 
 .PHONY: test lint
 test: ## Run Go tests (with -race) in every Go module
