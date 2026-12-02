@@ -42,6 +42,11 @@ simulator: ## Run the camera simulator (foreground; needs make mediamtx and make
 	cd simulator && go build -o ../bin/simulator ./cmd/simulator
 	./bin/simulator -config simulator/configs/cameras.yaml
 
+.PHONY: monitor
+monitor: ## Run the stream monitor (foreground; needs make mediamtx and the simulator)
+	cd stream-monitor && go build -o ../bin/stream-monitor ./cmd/stream-monitor
+	./bin/stream-monitor -config stream-monitor/configs/monitor.yaml
+
 N ?= 5
 
 .PHONY: bench-simulator
