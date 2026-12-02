@@ -177,6 +177,10 @@ func starts(t *testing.T, file string) []time.Time {
 	var out []time.Time
 	sc := bufio.NewScanner(f)
 	for sc.Scan() {
+		err := sc.Err()
+		if err != nil {
+			t.Fatal(err)
+		}
 		ms, err := strconv.ParseInt(strings.Fields(sc.Text())[0], 10, 64)
 		if err != nil {
 			t.Fatal(err)
